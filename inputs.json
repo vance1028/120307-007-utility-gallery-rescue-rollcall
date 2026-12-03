@@ -1,0 +1,129 @@
+{
+  "gallery": [
+    {
+      "id": "W",
+      "entry": "S1",
+      "connected": [
+        "E"
+      ]
+    },
+    {
+      "id": "E",
+      "entry": "S2",
+      "connected": [
+        "W"
+      ]
+    },
+    {
+      "id": "N",
+      "entry": "S3",
+      "connected": []
+    }
+  ],
+  "reader": [
+    {
+      "id": "v1",
+      "kind": "paired",
+      "boot": "n",
+      "badge": "B1",
+      "from": "outside",
+      "to": "W",
+      "at": 9
+    },
+    {
+      "id": "v2",
+      "kind": "seen",
+      "boot": "o1",
+      "badge": "B1",
+      "zone": "W",
+      "at": 11
+    },
+    {
+      "id": "v3",
+      "kind": "seen",
+      "boot": "o2",
+      "badge": "B1",
+      "zone": "E",
+      "at": 11
+    }
+  ],
+  "roster": [
+    {
+      "id": "t1",
+      "kind": "accepted",
+      "lead": "L1",
+      "badges": [
+        "B1",
+        "B2"
+      ],
+      "zone": "W"
+    },
+    {
+      "id": "t2",
+      "kind": "new-shift",
+      "lead": "L2",
+      "zone": "E"
+    },
+    {
+      "id": "t3",
+      "kind": "new-shift",
+      "lead": "L3",
+      "zone": "N"
+    }
+  ],
+  "roll": [
+    {
+      "id": "ff",
+      "kind": "no-admit",
+      "zone": "W",
+      "at": 12
+    },
+    {
+      "id": "f1",
+      "kind": "assembled",
+      "badge": "B1",
+      "zone": "refuge",
+      "at": 19,
+      "lead": "L1"
+    },
+    {
+      "id": "f2",
+      "kind": "left",
+      "badge": "B2",
+      "zone": "W",
+      "at": 20
+    }
+  ],
+  "capacity": [
+    {
+      "zone": "W",
+      "slots": 2
+    },
+    {
+      "zone": "E",
+      "slots": 2
+    },
+    {
+      "zone": "N",
+      "slots": 3
+    }
+  ],
+  "transfer": [
+    {
+      "id": "ta",
+      "kind": "request",
+      "badge": "B1",
+      "lead": "L2",
+      "from": "W",
+      "to": "E",
+      "at": 13
+    },
+    {
+      "id": "tb",
+      "kind": "accepted",
+      "badge": "B1",
+      "lead": "L2",
+      "at": 21
+    }
+  ]
+}
