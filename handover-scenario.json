@@ -1,0 +1,101 @@
+{
+  "contracts": {
+    "sharedGate": "W-E",
+    "independentEntrance": "N",
+    "stagedOnlyCapacity": 1,
+    "A": {
+      "request": "reentry",
+      "limit": 26
+    },
+    "B": {
+      "request": "handoff",
+      "allowsNewIndependentZone": true
+    }
+  },
+  "before": [
+    {
+      "at": 19,
+      "kind": "member-seen",
+      "object": "W",
+      "subject": "badge-A"
+    },
+    {
+      "at": 20,
+      "kind": "gate-closed",
+      "object": "W-E",
+      "subject": "field"
+    },
+    {
+      "at": 22,
+      "kind": "possible-east-reading",
+      "object": "E",
+      "subject": "badge-A"
+    },
+    {
+      "at": 23,
+      "kind": "detour-verified",
+      "object": "N",
+      "subject": "field"
+    },
+    {
+      "at": 23,
+      "kind": "next-crew-arrived",
+      "object": "N",
+      "subject": "B"
+    }
+  ],
+  "branches": [
+    [
+      {
+        "at": 23,
+        "kind": "local-headcount-accepted",
+        "object": "W",
+        "subject": "badge-A"
+      },
+      {
+        "at": 24,
+        "kind": "hold-shared-admission",
+        "object": "W-E",
+        "subject": "A"
+      },
+      {
+        "at": 25,
+        "kind": "independent-entry-accepted",
+        "object": "N",
+        "subject": "B"
+      },
+      {
+        "at": 26,
+        "kind": "received-transfer",
+        "object": "E",
+        "subject": "badge-A"
+      }
+    ],
+    [
+      {
+        "at": 23,
+        "kind": "field-membership-transfer-confirmed",
+        "object": "E",
+        "subject": "badge-A"
+      },
+      {
+        "at": 24,
+        "kind": "east-crew-accepted",
+        "object": "E",
+        "subject": "badge-A"
+      },
+      {
+        "at": 25,
+        "kind": "reentry-accepted",
+        "object": "W",
+        "subject": "A"
+      },
+      {
+        "at": 26,
+        "kind": "new-independent-window-accepted",
+        "object": "N",
+        "subject": "B"
+      }
+    ]
+  ]
+}
