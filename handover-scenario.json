@@ -45,57 +45,146 @@
     }
   ],
   "branches": [
+    {
+      "observed": [
+        [
+          24,
+          "reserve-limited-reentry",
+          "A",
+          "D1"
+        ],
+        [
+          25,
+          "actual-limited-reentry",
+          "A",
+          "D1"
+        ],
+        [
+          26,
+          "wait-or-borrow-later",
+          "B",
+          "D1"
+        ],
+        [
+          28,
+          "actual-exit-signed",
+          "A",
+          "D1"
+        ],
+        [
+          30,
+          "actual-borrow-entry",
+          "B",
+          "D1"
+        ]
+      ],
+      "expected": "A 原窗实入仍占 D1，B 可以先进 N，26 借旧范围需改后续；原管理员只列尚无点到或接手回执的人员。"
+    },
+    {
+      "observed": [
+        [
+          24,
+          "A-rescheduled-with-signature",
+          "A",
+          "D1",
+          [
+            30,
+            34
+          ]
+        ],
+        [
+          25,
+          "B-borrow-confirmed",
+          "B",
+          "D1"
+        ],
+        [
+          26,
+          "actual-borrow-entry",
+          "B",
+          "D1"
+        ],
+        [
+          29,
+          "actual-exit-signed",
+          "B",
+          "D1"
+        ],
+        [
+          30,
+          "actual-limited-reentry",
+          "A",
+          "D1"
+        ]
+      ],
+      "expected": "B 可在 N 与 D1 分别登记入场，A 的前一份重入经确认改约，实际借用者退出后才能重入。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "commonRoute": "D1",
+    "independentAccess": "N",
+    "isolation": "W-E closed",
+    "overlapSegmentSeat": 1,
+    "A": {
+      "reentryAgreementExpires": 26,
+      "alternate": [
+        30,
+        34
+      ]
+    },
+    "B": {
+      "independentNAllowed": true,
+      "laterBorrow": [
+        30,
+        34
+      ],
+      "borrowExpires": 27
+    },
+    "knownMembers": {
+      "W": "badge-A1",
+      "E-plausible": "badge-A2"
+    },
+    "altRouteVerifiedAt": 23,
+    "countsReleaseOnlyActualExitOrHandOver": true
+  },
+  "commonFollowup": [
     [
-      {
-        "at": 23,
-        "kind": "local-headcount-accepted",
-        "object": "W",
-        "subject": "badge-A"
-      },
-      {
-        "at": 24,
-        "kind": "hold-shared-admission",
-        "object": "W-E",
-        "subject": "A"
-      },
-      {
-        "at": 25,
-        "kind": "independent-entry-accepted",
-        "object": "N",
-        "subject": "B"
-      },
-      {
-        "at": 26,
-        "kind": "received-transfer",
-        "object": "E",
-        "subject": "badge-A"
-      }
+      23,
+      "badge-A1-local-headcount",
+      "guide",
+      "W"
     ],
     [
-      {
-        "at": 23,
-        "kind": "field-membership-transfer-confirmed",
-        "object": "E",
-        "subject": "badge-A"
-      },
-      {
-        "at": 24,
-        "kind": "east-crew-accepted",
-        "object": "E",
-        "subject": "badge-A"
-      },
-      {
-        "at": 25,
-        "kind": "reentry-accepted",
-        "object": "W",
-        "subject": "A"
-      },
-      {
-        "at": 26,
-        "kind": "new-independent-window-accepted",
-        "object": "N",
-        "subject": "B"
-      }
+      23,
+      "guide-receives-A2-into-independent-assembly",
+      "guide-E",
+      "E",
+      "signed-A2"
+    ],
+    [
+      24,
+      "A-reentry-request",
+      "A",
+      "D1"
+    ],
+    [
+      25,
+      "actual-independent-entrance",
+      "B",
+      "N"
+    ],
+    [
+      26,
+      "B-old-scope-borrow-request",
+      "B",
+      "D1"
+    ],
+    [
+      30,
+      "late-window-request",
+      "B",
+      "D1"
     ]
-  ]
+  ],
+  "sampleFormat": "每组分别重放共同前序和 commonFollowup，observed 是该次现场、实物或电子签收凭据。数组依次为时间、动作、来源、对象和可选凭据。"
 }
