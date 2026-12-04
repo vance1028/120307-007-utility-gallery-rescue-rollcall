@@ -42,6 +42,36 @@
       "kind": "next-crew-arrived",
       "object": "N",
       "subject": "B"
+    },
+    {
+      "at": 22,
+      "kind": "D1-bypass-verified",
+      "from": "W",
+      "to": "west-bench",
+      "inspector": "officer-D",
+      "ledger": "D1-22"
+    },
+    {
+      "at": 23,
+      "kind": "borrow-intent-for-countersign",
+      "crew": "B",
+      "scope": "west-bench",
+      "neededAt": 26
+    },
+    {
+      "at": 23,
+      "kind": "exclusive-segment-inspected-empty",
+      "scope": "west-bench",
+      "badgeSeenOutside": "badge-A1",
+      "unknown": "badge-A3"
+    },
+    {
+      "at": 23,
+      "kind": "handoff-signed-in-assembly",
+      "badge": "badge-A2",
+      "original": "guide-W",
+      "receiver": "guide-E",
+      "evidence": "A2-WE-23"
     }
   ],
   "branches": [
@@ -58,6 +88,16 @@
           "actual-limited-reentry",
           "A",
           "D1"
+        ],
+        [
+          26,
+          "B-signed-later-window-after-A-release",
+          "guides-W-and-E",
+          "B",
+          [
+            30,
+            34
+          ]
         ],
         [
           26,
@@ -115,6 +155,18 @@
           "actual-limited-reentry",
           "A",
           "D1"
+        ],
+        [
+          30,
+          "B-repeat-request-for-remaining-range",
+          "B",
+          "D1"
+        ],
+        [
+          30,
+          "B-awaits-A-actual-release",
+          "desk",
+          "D1"
         ]
       ],
       "expected": "B 可在 N 与 D1 分别登记入场，A 的前一份重入经确认改约，实际借用者退出后才能重入。"
@@ -130,7 +182,8 @@
       "alternate": [
         30,
         34
-      ]
+      ],
+      "meaningOf26": "inclusive last actual reentry before booking expires"
     },
     "B": {
       "independentNAllowed": true,
@@ -145,7 +198,24 @@
       "E-plausible": "badge-A2"
     },
     "altRouteVerifiedAt": 23,
-    "countsReleaseOnlyActualExitOrHandOver": true
+    "countsReleaseOnlyActualExitOrHandOver": true,
+    "D1": {
+      "route": "independent bypass from W to one signed bench inside West",
+      "withinBorrowRange": "west transfer bench",
+      "existingStaffOutsideBench": [
+        "badge-A1",
+        "badge-A3"
+      ],
+      "unknownMembers": [
+        "badge-A3"
+      ],
+      "usableOnlyForOneCheckedInTeam": true,
+      "badgeIdentity": {
+        "badge-A1": "A/1",
+        "badge-A2": "A/2",
+        "badge-A3": "A/3"
+      }
+    }
   },
   "commonFollowup": [
     [
